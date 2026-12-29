@@ -1,0 +1,18 @@
+name: Homebrew source build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  formula:
+    runs-on: macos-15-intel
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Use the checked-out tap
+        run: brew tap mariotutal/tap "$GITHUB_WORKSPACE"
+      - name: Build from published source
+        run: brew install --build-from-source mariotutal/tap/zone-vibe-mic-guard
+      - name: Run formula smoke and staged-install tests
+        run: brew test mariotutal/tap/zone-vibe-mic-guard
