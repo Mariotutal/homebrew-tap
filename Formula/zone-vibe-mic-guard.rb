@@ -1,7 +1,7 @@
 class ZoneVibeMicGuard < Formula
   desc "Restore your preferred microphone when a Bluetooth headset takes over"
-  homepage "https://github.com/Mariotutal/zone-vibe-mic-guard"
-  url "https://github.com/Mariotutal/zone-vibe-mic-guard/releases/download/v0.3.0/zone-vibe-mic-guard-0.3.0.tar.gz"
+  homepage "https://github.com/Mariotutal/stereo-guard"
+  url "https://github.com/Mariotutal/stereo-guard/releases/download/v0.3.0/zone-vibe-mic-guard-0.3.0.tar.gz"
   version "0.3.0"
   sha256 "3d631546d53092672319cc235d31e45cdfd8141c83680ff54d76567da64b37a6"
   license "MIT"
