@@ -13,6 +13,6 @@ jobs:
       - name: Use the checked-out tap
         run: brew tap mariotutal/tap "$GITHUB_WORKSPACE"
       - name: Build from published source
-        run: brew install --build-from-source mariotutal/tap/zone-vibe-mic-guard
+        run: brew install --build-from-source mariotutal/tap/stereo-guard
       - name: Run formula smoke and staged-install tests
-        run: brew test mariotutal/tap/zone-vibe-mic-guard
+        run: brew test mariotutal/tap/stereo-guard

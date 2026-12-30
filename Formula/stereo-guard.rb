@@ -1,9 +1,8 @@
-class ZoneVibeMicGuard < Formula
-  desc "Restore your preferred microphone when a Bluetooth headset takes over"
+class StereoGuard < Formula
+  desc "Keep Bluetooth headphones in stereo by restoring a preferred microphone"
   homepage "https://github.com/Mariotutal/stereo-guard"
-  url "https://github.com/Mariotutal/stereo-guard/releases/download/v0.3.0/zone-vibe-mic-guard-0.3.0.tar.gz"
-  version "0.3.0"
-  sha256 "3d631546d53092672319cc235d31e45cdfd8141c83680ff54d76567da64b37a6"
+  url "https://github.com/Mariotutal/stereo-guard/releases/download/v0.8.0/stereo-guard-0.8.0.tar.gz"
+  sha256 "54dd9aeca32a1038d1c1fd59a24fdd9d5f49a379e68147f00dc19e728c65dca3"
   license "MIT"
 
   depends_on :macos
@@ -23,7 +22,7 @@ class ZoneVibeMicGuard < Formula
       This formula builds locally from the versioned, checksum-pinned source.
       It does not download the unsigned package or start a microphone service.
 
-      Connect your Zone Vibe 100, then enable the per-user helper:
+      Enable the per-user helper:
         micguard install
         micguard status
 
@@ -36,11 +35,11 @@ class ZoneVibeMicGuard < Formula
   end
 
   test do
-    assert_match "Mic Guard", shell_output("#{bin}/micguard help")
+    assert_match "Stereo Guard", shell_output("#{bin}/micguard help")
     stage = testpath/"staged home & paths"
     system bin/"micguard", "install", "--stage-root", stage,
-           "--blocked-input-uid", "test-headset", "--preferred-input-uid", "test-mic"
-    assert_path_exists stage/"Library/LaunchAgents/local.zonevibe.micguard.plist"
-    assert_path_exists stage/"Library/Application Support/ZoneVibeMicGuard/micguard"
+           "--preferred-input-uid", "test-mic"
+    assert_path_exists stage/"Library/LaunchAgents/local.stereoguard.plist"
+    assert_path_exists stage/"Library/Application Support/StereoGuard/micguard"
   end
 end
